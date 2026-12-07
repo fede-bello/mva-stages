@@ -32,9 +32,10 @@ not or cannot read is `not covered: <reason>`.
 - Never change the User-Agent to get a page, and never open LinkedIn postings, by script or in
   the browser. The shared Chrome may be logged in to the maintainer's accounts (LinkedIn,
   Meta): being logged in is not a reason to read a page; read only public employer pages.
-- A page that refuses you (403, a challenge, a login) is `not covered`. Do not retry it with
-  another client (curl, WebFetch, another library) to get past the refusal, and check
-  robots.txt before the first request to a site, not after.
+- A page that refuses you (403, 429, a challenge, a login) is `not covered`. Do not retry it
+  with another client (curl, WebFetch, another library, the browser) to get past the refusal,
+  and check robots.txt before the first request to a site, not after. Python's default client
+  gets 403 from Cloudflare on HelloWork and the Ashby and Workable APIs: that is a refusal too.
 - Never run `scripts/merge.py` or any script that writes `data/`: the main session merges.
 - In the browser, open one tab of your own and only ever navigate that tab: other subagents
   share the same browser.
@@ -53,7 +54,7 @@ not or cannot read is `not covered: <reason>`.
 | Teamtailor | `<company>.teamtailor.com` or custom domain | `GET https://<site>/jobs.rss?per_page=100&offset=0` | Job page 404 |
 | Eightfold | `jobs.<company>.com/careers/job/<id>` (Ericsson, Qualcomm): the HTML page is the same JS shell for every id | `GET https://<host>/api/apply/v2/jobs/<id>?domain=<company>.com` (robots.txt allows `/api/apply`) returns the posting with its text | Same endpoint: an error instead of the posting when gone. The HTML page is never proof |
 | SmartRecruiters | `jobs.smartrecruiters.com/<Company>/<id>-<slug>` | **Its API's robots.txt disallows crawlers: do not call it.** Read the careers page with the browser tool | Browser |
-| Welcome to the Jungle, Homerun, Taleo, SuccessFactors, Talentsoft, BambooHR | | HTML or browser tool. On SuccessFactors sites (ESA, EPFL) robots.txt disallows `/services/` (RSS): use the search page | |
+| Welcome to the Jungle, Homerun, Taleo, SuccessFactors, Talentsoft, BambooHR | | HTML or browser tool. WTTJ job pages answer 202 (a challenge) to scripts since 2026-12: read company pages in the browser, where lists render with JS. On SuccessFactors sites (ESA, EPFL) robots.txt disallows `/services/` (RSS): use the search page | |
 
 The schema.org `JobPosting` JSON-LD on a page is a weak signal: Workday sets `validThrough` a
 few days after `datePosted` (not a deadline) and `employmentType: FULL_TIME` even for
@@ -200,7 +201,8 @@ Every organization of groups `research_eu` and `international`. Programs:
 - DataIA WINS international M2 internships: https://dataia.pages.lisn.upsaclay.fr/spin/ (the page
   loads a public JSON of about 40 offers abroad; record each under its host, check its country
   is in `COUNTRIES`).
-- ROADEF posts (operations research M2 offers; roadef.org answered 403 to scripts in 2026-11).
+- ROADEF posts (operations research M2 offers; roadef.org answered 403 to scripts in 2026-11 and 200 on 2026-12-07; read posts from its
+  sitemap).
 - AFIA: https://afia.asso.fr/les-offres-demploi/ (JS: browser tool).
 - `[mva26]` cohort list in the maintainer's Gmail, read-only with `gws gmail` (search
   `subject:[mva26] (stage OR internship OR offre)` since the last sweep).
@@ -221,7 +223,7 @@ sites") before it is recorded; keep the aggregator link only when there is no ot
 - LinkedIn: **do not use.** Its robots.txt disallows `/jobs-guest/` and every path for other
   crawlers, and its terms restrict automated access. Not even the guest search, not in the
   browser when it is logged in.
-- HelloWork: works (search and listings readable). Its listings often carry the employer's
+- HelloWork: answered 403 to scripts on 2026-12-07 (not covered then). When readable, its listings often carry the employer's
   reference (EDF `2026-xxxxxx`, Valeo `REQ...`, Thales `R0...`): search the employer's ATS for
   it. Keep the HelloWork link only when the employer's posting cannot be found, and say so in
   notes.

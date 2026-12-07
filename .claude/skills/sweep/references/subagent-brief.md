@@ -14,6 +14,14 @@ Group <NN>, <group name>. Find every research internship these sources and organ
 offer for the <internship period, e.g. spring-summer 2027> period, and record what you
 checked even when you find nothing.
 
+## Refused requests (read before any request)
+A site or API that answers 403, 429, a challenge page (WTTJ's 202), a login or a robots.txt
+disallow has refused you. Record it as "not covered: <status>" and move on. Never retry the
+same URL with another client to get past it: not curl, not WebFetch, not another library or
+User-Agent, not the browser. Rows obtained that way are dropped at the merge, with the
+coverage and status checks that came from them. The browser is for pages that are JS-only
+or timed out, and for an employer's public hosted job page when its API is refused.
+
 ## What counts as an offer
 <"What the MVA accepts", "Calendar" and "april_start" sections of mva-rules.md, pasted in full>
 

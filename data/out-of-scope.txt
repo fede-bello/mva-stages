@@ -11,3 +11,4 @@ stryker-system-testing-cas-internship  # system testing, not research
 stryker-r-d-internship-biomechanical-testing-lab-r572129  # mechanical testing of prostheses, outside MVA topics
 mistral-ai-applied-ai-forward-deployed-machine-learning-engineer-internship  # deploying generative AI at customers, not research
 cern-short-term-internship-2027-data-science-ai-analytics  # generic short-term internship call, no research question
+enedis-ai-for-operational-performance  # operational analytics with Excel and Power BI, not research
